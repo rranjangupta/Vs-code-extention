@@ -1,0 +1,165 @@
+{
+  "name": "faa-sound-by-raju",
+  "displayName": "Faa Sound - Terminal Error Alert",
+  "description": "Plays a fun error sound (Faaah, Bruh, Gunshot, SpongeBob Fail & more!) when a command fails in the VS Code integrated terminal. Choose from 10 built-in meme sounds!",
+  "version": "1.0.0",
+  "publisher": "rranjangupta",
+  "engines": {
+    "vscode": "^1.93.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "terminal",
+    "error",
+    "sound",
+    "audio",
+    "notification",
+    "feedback",
+    "alert",
+    "meme",
+    "funny",
+    "bruh",
+    "faaah"
+  ],
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#1e1e2e",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Terminal Error Sound",
+      "properties": {
+        "terminalErrorSound.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable or disable the terminal error sound."
+        },
+        "terminalErrorSound.selectedSound": {
+          "type": "string",
+          "default": "faaah",
+          "enum": [
+            "faaah",
+            "bruh",
+            "gunshot",
+            "eh-eh-ehhhh",
+            "asian-huh",
+            "abhi-maza-ayagga",
+            "spongebob-fail",
+            "meri-jung-emotional",
+            "fahhhhhhhhhhhhhh",
+            "chalo",
+            "custom"
+          ],
+          "enumDescriptions": [
+            "🔊 Faaah — The classic faaah meme sound",
+            "😐 Bruh — The iconic bruh moment sound",
+            "🔫 Gunshot — A dramatic gunshot effect",
+            "🤔 Eh? Eh? Ehhhh? — Confused reaction sound",
+            "😮 Asian Huh? — The viral huh meme sound",
+            "🎬 Abhi Maza Ayagga — Bollywood meme sound",
+            "🧽 SpongeBob Fail — SpongeBob failure sound effect",
+            "😢 Meri Jung Emotional — Dramatic emotional sound",
+            "😱 FAHHHHHHHHHHHHHH — Extended faaah scream",
+            "🚶 Chalo — The funny 'chalo' meme sound",
+            "🎵 Custom — Use your own sound file (set path below)"
+          ],
+          "description": "Choose which built-in error sound to play. Select 'custom' to use your own sound file."
+        },
+        "terminalErrorSound.customSoundPath": {
+          "type": "string",
+          "default": "",
+          "description": "Absolute path to a custom .wav or .mp3 sound file. Only used when 'selectedSound' is set to 'custom'."
+        },
+        "terminalErrorSound.volume": {
+          "type": "number",
+          "default": 1.0,
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Volume level for the error sound (0.0 to 1.0)."
+        },
+        "terminalErrorSound.ignoredExitCodes": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "default": [
+            130
+          ],
+          "description": "List of exit codes to ignore (e.g., 130 for Ctrl+C)."
+        },
+        "terminalErrorSound.detectOutputErrors": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable real-time scanning of terminal output for error patterns."
+        },
+        "terminalErrorSound.errorPatterns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "Error:",
+            "TypeError",
+            "ReferenceError",
+            "SyntaxError",
+            "FATAL",
+            "FAILED",
+            "panic:",
+            "Traceback",
+            "Exception",
+            "ENOENT",
+            "EACCES",
+            "ERR!",
+            "error\\[",
+            "error:",
+            "fatal:"
+          ],
+          "description": "List of text patterns in terminal output that trigger the error sound."
+        },
+        "terminalErrorSound.debounceInterval": {
+          "type": "number",
+          "default": 2000,
+          "minimum": 500,
+          "maximum": 10000,
+          "description": "Minimum interval (in milliseconds) between consecutive error sounds to prevent sound spam."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "terminalErrorSound.toggle",
+        "title": "Terminal Error Sound: Toggle On/Off"
+      },
+      {
+        "command": "terminalErrorSound.playTestSound",
+        "title": "Terminal Error Sound: Play Test Sound"
+      },
+      {
+        "command": "terminalErrorSound.selectSound",
+        "title": "Terminal Error Sound: Select Sound"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.9",
+    "@types/vscode": "^1.93.0",
+    "typescript": "^5.7.3"
+  }
+}

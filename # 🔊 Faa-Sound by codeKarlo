@@ -1,0 +1,4 @@
+# 🔊 Faa-Sound by codeKarlo
+
+Never miss a failed terminal command again.
+Faa-Sound is a lightweight VS Code extension that plays an audible error sound whenever a command in your integrated terminal exits with a non-zero exit code.
